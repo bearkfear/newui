@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.5.0
+
+### Added
+
+- Add optional `emptyLabel` and `formatSummary` props to `Pagination.Items` (and export `PaginationSummaryDetails`) to localize the compact summary and empty state while keeping English defaults. Closes #18.
+- Support localized chart labels on chart components (`BarChart`, `LineChart`, and `DonutChart`) for legends, data disclosures, and tables.
+- Support localized toolbar action labels in `RichTextEditor`.
+
+### Fixed
+
+- Align `Button` focus ring rest offset (`--nui-focus-rest-offset: -1px`) with `Input` and `InputGroup`. Closes #25.
+- Use a concentric inner border radius for action buttons inside non-attached `InputGroup` while preserving flush corners for `attached`. Closes #24.
+
+### Validation and limitations
+
+The focus, `InputGroup`, and `Pagination` changes were validated manually in the official documentation app alongside build, lint, strict type checks, mask regression tests, and package export verification. Dedicated automated interaction coverage has not been added. Existing 0.x limitations below still apply.
+
 ## 0.4.0
 
 ### Added

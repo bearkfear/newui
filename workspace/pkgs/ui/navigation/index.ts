@@ -18,7 +18,10 @@ export type {
 } from "./navigation-menu/navigation-menu.submenu";
 export type { PaginationRootProps } from "./pagination/pagination";
 export { Pagination } from "./pagination/pagination";
-export type { PaginationItemsProps } from "./pagination/pagination.items";
+export type {
+  PaginationItemsProps,
+  PaginationSummaryDetails,
+} from "./pagination/pagination.items";
 export type {
   PaginationNextTriggerProps,
   PaginationPrevTriggerProps,

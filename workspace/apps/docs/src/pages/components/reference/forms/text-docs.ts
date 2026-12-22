@@ -57,8 +57,8 @@ export const docs = {
     summary: componentSummaries.InputGroup,
     usage: {
       "pt-BR":
-        "Coloque ícones decorativos em Icon e botões em Action. Este campo usa `attached` para unir o botão à entrada. Digite um termo e envie a busca.",
-      en: "Put decorative icons in Icon and buttons in Action. This field uses `attached` to join the button to the input. Enter a term and submit the search.",
+        "Coloque ícones decorativos em Icon e botões em Action. No modo padrão o botão interno acompanha a curvatura do campo; use `attached` para unir o botão à borda da entrada.",
+      en: "Put decorative icons in Icon and buttons in Action. In default mode the inner button follows the field's outer curve; use `attached` to join the button flush to the input border.",
     },
     rows: [
       ["attached", "boolean", "false"],

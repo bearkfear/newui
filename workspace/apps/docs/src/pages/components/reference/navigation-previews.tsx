@@ -1,5 +1,6 @@
 import {
   Breadcrumb,
+  Button,
   Heading,
   Navbar,
   NavigationMenu,
@@ -11,7 +12,7 @@ import {
   VerticalMenu,
 } from "@egcs/newui";
 import { LayoutGrid } from "lucide-solid";
-import { createSignal, For } from "solid-js";
+import { createSignal, For, Show } from "solid-js";
 import type { Locales } from "../../../i18n/i18n-types";
 import { getLocalizedPath } from "../../../lib/localized-path";
 
@@ -29,6 +30,9 @@ export const labels = {
     pages: "Páginas de pedidos",
     page: "Página",
     pageOf: "de",
+    noPages: "Nenhuma página",
+    showEmpty: "Simular sem registros",
+    showOrders: "Mostrar pedidos",
     previous: "Anterior",
     next: "Próxima",
     order: "Pedido",
@@ -65,6 +69,9 @@ export const labels = {
     pages: "Order pages",
     page: "Page",
     pageOf: "of",
+    noPages: "No pages",
+    showEmpty: "Simulate empty",
+    showOrders: "Show orders",
     previous: "Previous",
     next: "Next",
     order: "Order",
@@ -179,22 +186,27 @@ const orderNumbers = Array.from({ length: orderCount }, (_, index) => index + 1)
 export function PaginationPreview(props: { locale: Locales }) {
   const text = () => labels[props.locale];
   const [page, setPage] = createSignal(1);
-  const orders = () => orderNumbers.slice((page() - 1) * orderPageSize, page() * orderPageSize);
+  const [empty, setEmpty] = createSignal(false);
+  const count = () => (empty() ? 0 : orderCount);
+  const orders = () =>
+    empty() ? [] : orderNumbers.slice((page() - 1) * orderPageSize, page() * orderPageSize);
 
   return (
     <div class="grid w-full justify-items-center gap-4">
-      <ul class="m-0 grid w-full list-none grid-cols-2 gap-2 p-0 sm:grid-cols-3">
-        <For each={orders()}>
-          {(order) => (
-            <li class="rounded-md border border-border bg-background px-3 py-2 text-center text-sm">
-              {text().order} {order}
-            </li>
-          )}
-        </For>
-      </ul>
+      <Show when={orders().length > 0}>
+        <ul class="m-0 grid w-full list-none grid-cols-2 gap-2 p-0 sm:grid-cols-3">
+          <For each={orders()}>
+            {(order) => (
+              <li class="rounded-md border border-border bg-background px-3 py-2 text-center text-sm">
+                {text().order} {order}
+              </li>
+            )}
+          </For>
+        </ul>
+      </Show>
       <Pagination.Root
         aria-label={text().pages}
-        count={orderCount}
+        count={count()}
         page={page()}
         pageSize={orderPageSize}
         size="sm"
@@ -207,9 +219,24 @@ export function PaginationPreview(props: { locale: Locales }) {
         <Pagination.PrevTrigger aria-label={text().previous}>
           {text().previous}
         </Pagination.PrevTrigger>
-        <Pagination.Items />
+        <Show when={props.locale === "pt-BR"} fallback={<Pagination.Items />}>
+          <Pagination.Items
+            emptyLabel={text().noPages}
+            formatSummary={({ page, totalPages }) =>
+              `${text().page} ${page} ${text().pageOf} ${totalPages}`
+            }
+          />
+        </Show>
         <Pagination.NextTrigger aria-label={text().next}>{text().next}</Pagination.NextTrigger>
       </Pagination.Root>
+      <Button
+        variant="outline"
+        tone="neutral"
+        size="sm"
+        onClick={() => setEmpty((value) => !value)}
+      >
+        {empty() ? text().showOrders : text().showEmpty}
+      </Button>
     </div>
   );
 }
