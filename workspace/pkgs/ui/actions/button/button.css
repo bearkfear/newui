@@ -1,4 +1,7 @@
 @layer components {
+  .nui-button {
+    --nui-focus-rest-offset: -1px;
+  }
   .nui-button-content {
     display: inline-flex;
     align-items: center;
