@@ -134,6 +134,8 @@ export const docs = {
       ["Root.defaultPageSize / pageSize", "positive number", "10"],
       ["Root.onPageChange", "({ page, pageSize }) => void", "—"],
       ["Root.size", "sm | md | lg", "md"],
+      ["Items.emptyLabel", "JSX.Element", '"No pages"'],
+      ["Items.formatSummary", "({ page, totalPages }) => JSX.Element", '"Page X of Y"'],
     ],
     code: (locale) => {
       const text = labels[locale];
@@ -162,7 +164,10 @@ export function Orders() {
         }}
       >
         <Pagination.PrevTrigger aria-label="${text.previous}">${text.previous}</Pagination.PrevTrigger>
-        <Pagination.Items />
+        <Pagination.Items
+          emptyLabel="${text.noPages}"
+          formatSummary={({ page, totalPages }) => \`${text.page} \${page} ${text.pageOf} \${totalPages}\`}
+        />
         <Pagination.NextTrigger aria-label="${text.next}">${text.next}</Pagination.NextTrigger>
       </Pagination.Root>
     </>
