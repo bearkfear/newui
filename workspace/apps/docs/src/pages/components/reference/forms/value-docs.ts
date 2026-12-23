@@ -5,8 +5,7 @@ import {
   currencyInputExamples,
   currencyInputUsageCode,
 } from "./currency-input";
-import { Example as DateInputExample } from "./date-input";
-import dateInputCode from "./date-input.tsx?raw";
+import { Example as DateInputExample, dateInputExamples, dateInputUsageCode } from "./date-input";
 import { Example as DatePickerExample } from "./date-picker";
 import datePickerCode from "./date-picker.tsx?raw";
 import { Example as DateRangePickerExample } from "./date-range-picker";
@@ -63,18 +62,24 @@ export const docs = {
     summary: componentSummaries.DateInput,
     usage: {
       "pt-BR":
-        "Use `parseDate` para construir um valor de calendário a partir de uma data ISO. O nome do campo identifica a data serializada no formulário.",
-      en: "Use `parseDate` to construct a calendar value from an ISO date. The field name identifies the serialized date in the form.",
+        "Use `parseDate` para construir um valor de calendário a partir de uma data ISO. O nome do campo identifica a data serializada em ISO no formulário.",
+      en: "Use `parseDate` to construct a calendar value from an ISO date. The field name identifies the ISO-serialized date in the form.",
     },
     rows: [
       ["locale", "string", "provider or en-US"],
-      ["value / defaultValue", "DateSelection", "—"],
+      ["value / defaultValue", "DateSelection (CalendarDate[])", "—"],
       ["onValueChange", "(details: DateValueChangeDetails) => void", "—"],
       ["min / max", "CalendarDate", "—"],
+      ["isDateUnavailable", "(date, locale) => boolean", "—"],
+      ["placeholderValue", "CalendarDate", "—"],
+      ["shouldForceLeadingZeros", "boolean", "false"],
+      ["size / tone / rounded", "text-control visual options", "md / neutral / false"],
+      ["valid / invalid / disabled / readOnly", "boolean", "false"],
       ["name", "string", "—"],
     ],
-    code: dateInputCode,
+    code: dateInputUsageCode,
     preview: DateInputExample,
+    examples: dateInputExamples,
   },
   DatePicker: {
     summary: componentSummaries.DatePicker,
