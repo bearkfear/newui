@@ -1,7 +1,6 @@
 import { componentSummaries } from "../../../../i18n/component-summaries";
 import type { ComponentDocumentation } from "../reference-types";
-import { Example as CheckboxExample } from "./checkbox";
-import checkboxCode from "./checkbox.tsx?raw";
+import { Example as CheckboxExample, checkboxExamples, checkboxUsageCode } from "./checkbox";
 import { Example as CheckboxGroupExample } from "./checkbox-group";
 import checkboxGroupCode from "./checkbox-group.tsx?raw";
 import { Example as ColorPickerExample } from "./color-picker";
@@ -20,18 +19,23 @@ export const docs = {
     summary: componentSummaries.Checkbox,
     usage: {
       "pt-BR":
-        'Use Checkbox.Label para nomear o controle e Field.Description para explicar a exigência. Em uma seleção parcial, passe `checked="indeterminate"`.',
-      en: 'Use Checkbox.Label to name the control and Field.Description to explain the requirement. For partial selection, pass `checked="indeterminate"`.',
+        "Use `Checkbox.Label` para nomear o controle (em vez de duplicar `Field.Label`) e `Field.Description` para explicar a exigência. `Checkbox.Root` já inclui o input nativo oculto.",
+      en: "Use `Checkbox.Label` to name the control (instead of also rendering `Field.Label`) and `Field.Description` to explain the requirement. `Checkbox.Root` includes the native hidden input automatically.",
     },
     rows: [
       ["checked", "boolean | indeterminate", "—"],
       ["defaultChecked", "boolean | indeterminate", "false"],
-      ["onCheckedChange", "(details) => void", "—"],
+      ["onCheckedChange", "({ checked }) => void", "—"],
+      ["size", "sm, md, lg", "md"],
+      ["tone", "neutral, primary, info, success, warning, danger", "neutral"],
+      ["valid / invalid", "boolean", "false"],
+      ["disabled / readOnly", "boolean", "false"],
       ["required", "boolean", "false"],
-      ["readOnly", "boolean", "false"],
+      ["name / value / form", "string", "—"],
     ],
-    code: checkboxCode,
+    code: checkboxUsageCode,
     preview: CheckboxExample,
+    examples: checkboxExamples,
   },
   CheckboxGroup: {
     summary: componentSummaries.CheckboxGroup,
