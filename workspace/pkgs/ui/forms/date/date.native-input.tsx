@@ -43,7 +43,7 @@ export function DateNativeInput(props: { api: UseDateInputReturn; index: number 
         value={value()}
         required={date.required()}
         disabled={date.control.disabled()}
-        readOnly={date.control.readOnly()}
+        readOnly={date.control.readOnly() || undefined}
         onFocus={() => props.api().focus()}
         onInvalid={(event) => {
           event.preventDefault();
