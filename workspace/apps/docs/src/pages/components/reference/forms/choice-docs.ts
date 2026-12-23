@@ -6,8 +6,11 @@ import {
   checkboxGroupExamples,
   checkboxGroupUsageCode,
 } from "./checkbox-group";
-import { Example as ColorPickerExample } from "./color-picker";
-import colorPickerCode from "./color-picker.tsx?raw";
+import {
+  Example as ColorPickerExample,
+  colorPickerExamples,
+  colorPickerUsageCode,
+} from "./color-picker";
 import { Example as FileInputExample } from "./file-input";
 import fileInputCode from "./file-input.tsx?raw";
 import { Example as RadioGroupExample } from "./radio-group";
@@ -67,18 +70,25 @@ export const docs = {
     summary: componentSummaries.ColorPicker,
     usage: {
       "pt-BR":
-        "Crie o valor inicial com `parseColor`. Abra o seletor e explore o controle de opacidade ativado por `ColorPicker.Content alpha`.",
-      en: "Use `parseColor` to create the initial value. Open the picker and try the opacity control enabled by `ColorPicker.Content alpha`.",
+        "Crie o valor inicial com `parseColor`. `ColorPicker.Root` já inclui o input oculto para formulários e conecta rótulo e descrição quando envolvido por `Field.Root`.",
+      en: "Create the initial value with `parseColor`. `ColorPicker.Root` includes the hidden form input and wires label and description automatically inside `Field.Root`.",
     },
     rows: [
-      ["value / defaultValue", "Color", "—"],
-      ["onValueChange", "(details) => void", "—"],
+      ["value / defaultValue", "Color (parseColor)", "—"],
+      ["onValueChange", "(details: ColorPickerValueChangeDetails) => void", "—"],
+      ["size", "sm, md, lg", "md"],
+      ["tone", "neutral, primary, info, success, warning, danger", "neutral"],
+      ["rounded", "boolean", "false"],
+      ["valid / invalid", "boolean", "false"],
+      ["disabled / readOnly", "boolean", "false"],
       ["name", "string", "—"],
       ["alpha (Content)", "boolean", "false"],
       ["hexLabel / hueLabel / alphaLabel (Content)", "string", "Hex / Hue / Opacity"],
+      ["SwatchGroup / SwatchTrigger", "preset color swatches", "—"],
     ],
-    code: colorPickerCode,
+    code: colorPickerUsageCode,
     preview: ColorPickerExample,
+    examples: colorPickerExamples,
   },
   FileInput: {
     summary: componentSummaries.FileInput,
