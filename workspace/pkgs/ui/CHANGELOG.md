@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.5.1
+
+### Fixed
+
+- Make chart imports safe during SolidStart server rendering. Chart plots load in the browser while the chart frame and data disclosure remain available during server rendering (#19).
+- Reserve space for the desktop Sidebar during server rendering to prevent a layout shift during hydration (#29).
+- Preserve horizontal browser navigation gestures over the Sidebar and its main content area (#30).
+- Keep Popover and HoverCard arrows in place when the opening animation ends (#27).
+- Align text, icon, and dismiss button in single-line Callouts and balance vertical spacing (#28).
+
+### Documentation
+
+- Expand the Callout reference with separate examples for single-line notices, dismissal, variants, tones, actions, links, and icons.
+
 ## 0.5.0
 
 ### Added
