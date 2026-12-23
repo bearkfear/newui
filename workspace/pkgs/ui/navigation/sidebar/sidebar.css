@@ -5,6 +5,12 @@
   .nui-sidebar-root[data-mobile] > .nui-sidebar-panel {
     display: none;
   }
+  @media (width < 48rem) {
+    .nui-sidebar-root > .nui-sidebar-panel,
+    .nui-sidebar-root > .nui-sidebar-resize-handle {
+      display: none;
+    }
+  }
   .nui-sidebar-resize-handle {
     /* Keep the pointer target centered over the boundary without a layout gutter. */
     margin-inline: calc(var(--nui-resizable-handle-size) * -0.5);

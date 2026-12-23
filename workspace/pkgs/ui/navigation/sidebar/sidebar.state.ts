@@ -4,7 +4,7 @@ import { createEffect, createSignal, createUniqueId, on, untrack } from "solid-j
 import type { SidebarRootProps } from "./sidebar.types";
 
 export function useSidebarState(props: SidebarRootProps) {
-  const desktop = createMediaQuery("(min-width: 48rem)");
+  const desktop = createMediaQuery("(min-width: 48rem)", true);
   const [open, setOpen] = createSignal(props.defaultMobileOpen ?? false);
   const mobileOpen = () => props.mobileOpen ?? open();
   const panelId = `${createUniqueId()}-sidebar`;

@@ -1,6 +1,5 @@
 import { componentSummaries } from "../../../i18n/component-summaries";
-import { CalloutExample } from "./feedback-examples/callout";
-import calloutCode from "./feedback-examples/callout.tsx?raw";
+import { CalloutExample, calloutExamples, calloutUsageCode } from "./feedback-examples/callout";
 import { EmptyExample } from "./feedback-examples/empty";
 import emptyCode from "./feedback-examples/empty.tsx?raw";
 import { LoadingExample } from "./feedback-examples/loading";
@@ -24,18 +23,21 @@ export const docs = {
     summary: componentSummaries.Callout,
     usage: {
       "pt-BR":
-        "Escolha um `tone` que combine com a mensagem e escreva o significado no texto. Conecte `Callout.CloseButton` ao estado da aplicação para permitir que a pessoa feche o aviso.",
-      en: "Choose a `tone` that matches the message and express its meaning in text. Connect `Callout.CloseButton` to application state to let people dismiss the notice.",
+        "Monte `Callout.Root` com `Icon`, `Content`, `Title` e `Description` para destacar orientações ou avisos contextuais na página.",
+      en: "Compose `Callout.Root` with `Icon`, `Content`, `Title`, and `Description` to highlight contextual guidance or inline notices.",
     },
     rows: [
       ["Root.tone", "neutral, primary, info, success, warning, danger", "info"],
       ["Root.variant", "soft, outline, message", "soft"],
+      ["Header / Body", 'parts for variant="message"', "—"],
+      ["Icon.children", "JSX.Element", "tone icon"],
       ["CloseButton.aria-label", "string", "Dismiss message"],
       ["CloseButton.disabled", "boolean", "false"],
       ["CloseButton.onClick", "click handler", "—"],
     ],
-    code: calloutCode,
+    code: calloutUsageCode,
     preview: CalloutExample,
+    examples: calloutExamples,
   },
   Empty: {
     summary: componentSummaries.Empty,

@@ -6,15 +6,16 @@ export const calloutRecipe = tv({
       "nui:flex nui:min-w-0 nui:items-start nui:gap-3 nui:bg-[var(--nui-callout-header-bg)] nui:p-4 nui:text-[var(--nui-callout-header-fg)] nui:[--nui-callout-accent:var(--nui-callout-header-fg)] nui:[--nui-callout-text-strong:var(--nui-callout-header-fg)] nui:[--nui-callout-hover:var(--nui-callout-header-hover)] nui:[--nui-callout-active:var(--nui-callout-header-hover)] nui:[--nui-focus-ring:var(--nui-callout-header-fg)]",
     body: "nui:min-w-0 nui:p-4",
     root: "nui:min-w-0 nui:rounded-xl nui:border nui:border-[var(--nui-callout-border)] nui:text-[var(--nui-callout-accent)] nui:wrap-anywhere",
-    icon: "nui:mt-0.5 nui:inline-flex nui:size-5 nui:shrink-0 nui:items-center nui:justify-center nui:text-[var(--nui-callout-accent)] nui:[&>svg]:size-full",
-    content: "nui:grid nui:min-w-0 nui:flex-1 nui:content-start nui:gap-y-[var(--nui-header-gap)]",
+    icon: "nui:my-0.5 nui:inline-flex nui:size-5 nui:shrink-0 nui:items-center nui:justify-center nui:text-[var(--nui-callout-accent)] nui:[&>svg]:size-full",
+    content:
+      "nui:grid nui:min-w-0 nui:flex-1 nui:content-start nui:self-center nui:gap-y-[var(--nui-header-gap)]",
     title:
       "nui:m-0 nui:text-base nui:leading-snug nui:font-semibold nui:text-[var(--nui-callout-text-strong)]",
     description:
       "nui:text-sm nui:leading-relaxed nui:[&_a]:font-medium nui:[&_a]:text-[var(--nui-callout-accent)] nui:[&_a]:underline nui:[&_a]:underline-offset-4 nui:[&_a:focus-visible]:rounded-sm nui-focus-links",
     actions: "nui:mt-3 nui:flex nui:min-w-0 nui:flex-wrap nui:items-center nui:gap-2",
     close:
-      "nui:-mt-1 nui:-mr-1 nui:inline-flex nui:size-8 nui:shrink-0 nui:cursor-pointer nui:items-center nui:justify-center nui:rounded-full nui:border-0 nui:bg-transparent nui:text-[var(--nui-callout-accent)] nui:enabled:hover:bg-[var(--nui-callout-hover)] nui:enabled:active:bg-[var(--nui-callout-active)] nui-focus-ring nui:disabled:cursor-not-allowed nui:disabled:bg-[var(--nui-disabled-background)] nui:disabled:text-[var(--nui-disabled-foreground)]",
+      "nui:-my-1 nui:-mr-1 nui:inline-flex nui:size-8 nui:shrink-0 nui:cursor-pointer nui:items-center nui:justify-center nui:rounded-full nui:border-0 nui:bg-transparent nui:text-[var(--nui-callout-accent)] nui:enabled:hover:bg-[var(--nui-callout-hover)] nui:enabled:active:bg-[var(--nui-callout-active)] nui-focus-ring nui:disabled:cursor-not-allowed nui:disabled:bg-[var(--nui-disabled-background)] nui:disabled:text-[var(--nui-disabled-foreground)]",
   },
   variants: {
     variant: {
