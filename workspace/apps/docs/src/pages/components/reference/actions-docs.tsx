@@ -1,7 +1,12 @@
-import { ContextMenu, DropdownMenu, Menubar, Text } from "@egcs/newui";
+import { DropdownMenu, Menubar, Text } from "@egcs/newui";
 import { createSignal } from "solid-js";
 import { componentSummaries } from "../../../i18n/component-summaries";
 import type { Locales } from "../../../i18n/i18n-types";
+import {
+  ContextMenuUsageExample,
+  contextMenuExamples,
+  contextMenuUsageCode,
+} from "./actions-examples/context-menu";
 import type { ComponentDocumentation } from "./reference-types";
 
 const labels = {
@@ -36,46 +41,6 @@ const labels = {
     result: "Selected action",
   },
 } as const;
-
-function ContextMenuPreview(props: { locale: Locales }) {
-  const text = () => labels[props.locale];
-  const [action, setAction] = createSignal("");
-  const entries = () => (
-    <>
-      <ContextMenu.Item value="edit" onSelect={() => setAction(text().edit)}>
-        {text().edit}
-      </ContextMenu.Item>
-      <ContextMenu.Item value="duplicate" onSelect={() => setAction(text().duplicate)}>
-        {text().duplicate}
-      </ContextMenu.Item>
-    </>
-  );
-
-  return (
-    <div class="grid w-full max-w-sm justify-items-start gap-3">
-      <ContextMenu.Root>
-        <ContextMenu.Trigger
-          asChild={(triggerProps) => (
-            <div
-              {...triggerProps()}
-              class="w-full rounded-lg border border-dashed border-border px-4 py-6 text-center text-sm"
-            >
-              {text().report}
-            </div>
-          )}
-        />
-        <ContextMenu.Content>{entries()}</ContextMenu.Content>
-      </ContextMenu.Root>
-      <DropdownMenu.Root>
-        <DropdownMenu.Trigger>{text().actions}</DropdownMenu.Trigger>
-        <DropdownMenu.Content>{entries()}</DropdownMenu.Content>
-      </DropdownMenu.Root>
-      <Text role="status" size="7" tone="muted" class="m-0 min-h-5">
-        {action() && `${text().result} · ${action()}`}
-      </Text>
-    </div>
-  );
-}
 
 function DropdownMenuPreview(props: { locale: Locales }) {
   const text = () => labels[props.locale];
@@ -139,65 +104,30 @@ function MenubarPreview(props: { locale: Locales }) {
   );
 }
 
-function contextMenuCode(text: (typeof labels)[Locales]) {
-  return `import { ContextMenu, DropdownMenu } from "@egcs/newui/actions";
-import { createSignal } from "solid-js";
-
-function ReportItems(props: { onAction: (label: string) => void }) {
-  return (
-    <>
-      <ContextMenu.Item value="edit" onSelect={() => props.onAction("${text.edit}")}>
-        ${text.edit}
-      </ContextMenu.Item>
-      <ContextMenu.Item value="duplicate" onSelect={() => props.onAction("${text.duplicate}")}>
-        ${text.duplicate}
-      </ContextMenu.Item>
-    </>
-  );
-}
-
-export function ReportActions() {
-  const [action, setAction] = createSignal("");
-
-  return (
-    <>
-      <ContextMenu.Root>
-        <ContextMenu.Trigger
-          asChild={(props) => <div {...props()}>${text.report}</div>}
-        />
-        <ContextMenu.Content>
-          <ReportItems onAction={setAction} />
-        </ContextMenu.Content>
-      </ContextMenu.Root>
-      <DropdownMenu.Root>
-        <DropdownMenu.Trigger>${text.actions}</DropdownMenu.Trigger>
-        <DropdownMenu.Content>
-          <ReportItems onAction={setAction} />
-        </DropdownMenu.Content>
-      </DropdownMenu.Root>
-      <p role="status">{action() && "${text.result} · " + action()}</p>
-    </>
-  );
-}`;
-}
-
 export const docs = {
   ContextMenu: {
     summary: componentSummaries.ContextMenu,
     usage: {
       "pt-BR":
-        "Associe o menu ao conteúdo relevante com a função `asChild` e encaminhe as props recebidas. Ofereça as mesmas ações num DropdownMenu separado para quem navega com teclado ou prefere clicar.",
-      en: "Attach the menu to the relevant content with the `asChild` render function and forward its props. Offer the same actions in a separate DropdownMenu for keyboard and click access.",
+        "Associe `ContextMenu.Trigger` à área alvo com `asChild` encaminhando as props recebidas. O menu abre no clique direito ou toque longo no mobile.",
+      en: "Attach `ContextMenu.Trigger` to the target surface using `asChild` and forwarding its props. The menu opens on right-click or touch long-press.",
     },
     rows: [
       ["Root.defaultOpen", "boolean", "false"],
       ["Root.open / onOpenChange", "boolean / ({ open }) => void", "—"],
       ["Trigger.asChild", "(props) => JSX.Element", "—"],
       ["Item.value", "string", "—"],
+      ["Item.icon", "JSX.Element", "—"],
+      ["Item.disabled", "boolean", "false"],
+      ["Item.destructive", "boolean", "false"],
+      ["Item.closeOnSelect", "boolean", "true"],
       ["Item.onSelect", "() => void", "—"],
+      ["Group / GroupLabel", "parts for grouped items", "—"],
+      ["SubRoot / SubTrigger", "parts for nested submenus", "—"],
     ],
-    code: (locale) => contextMenuCode(labels[locale]),
-    preview: ContextMenuPreview,
+    code: contextMenuUsageCode,
+    preview: ContextMenuUsageExample,
+    examples: contextMenuExamples,
   },
   DropdownMenu: {
     summary: componentSummaries.DropdownMenu,
