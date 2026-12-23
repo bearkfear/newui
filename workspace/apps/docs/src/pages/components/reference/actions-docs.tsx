@@ -1,4 +1,4 @@
-import { DropdownMenu, Menubar, Text } from "@egcs/newui";
+import { Menubar, Text } from "@egcs/newui";
 import { createSignal } from "solid-js";
 import { componentSummaries } from "../../../i18n/component-summaries";
 import type { Locales } from "../../../i18n/i18n-types";
@@ -7,6 +7,11 @@ import {
   contextMenuExamples,
   contextMenuUsageCode,
 } from "./actions-examples/context-menu";
+import {
+  DropdownMenuUsageExample,
+  dropdownMenuExamples,
+  dropdownMenuUsageCode,
+} from "./actions-examples/dropdown-menu";
 import type { ComponentDocumentation } from "./reference-types";
 
 const labels = {
@@ -41,34 +46,6 @@ const labels = {
     result: "Selected action",
   },
 } as const;
-
-function DropdownMenuPreview(props: { locale: Locales }) {
-  const text = () => labels[props.locale];
-  const [action, setAction] = createSignal("");
-
-  return (
-    <div class="grid justify-items-center gap-3">
-      <DropdownMenu.Root>
-        <DropdownMenu.Trigger>{text().actions}</DropdownMenu.Trigger>
-        <DropdownMenu.Content>
-          <DropdownMenu.Item value="duplicate" onSelect={() => setAction(text().duplicate)}>
-            {text().duplicate}
-          </DropdownMenu.Item>
-          <DropdownMenu.Item value="archive" disabled>
-            {text().archive}
-          </DropdownMenu.Item>
-          <DropdownMenu.Separator />
-          <DropdownMenu.Item value="delete" destructive onSelect={() => setAction(text().delete)}>
-            {text().delete}
-          </DropdownMenu.Item>
-        </DropdownMenu.Content>
-      </DropdownMenu.Root>
-      <Text role="status" size="7" tone="muted" class="m-0 min-h-5">
-        {action() && `${text().result} · ${action()}`}
-      </Text>
-    </div>
-  );
-}
 
 function MenubarPreview(props: { locale: Locales }) {
   const text = () => labels[props.locale];
@@ -138,40 +115,22 @@ export const docs = {
     },
     rows: [
       ["Root.defaultOpen", "boolean", "false"],
+      ["Root.open / onOpenChange", "boolean / ({ open }) => void", "—"],
+      ["Root.positioning", "PositioningOptions", "bottom-start"],
+      ["Trigger.asChild", "(props) => JSX.Element", "—"],
+      ["Trigger.disabled", "boolean", "false"],
       ["Item.value", "string", "—"],
+      ["Item.icon", "JSX.Element", "—"],
       ["Item.disabled", "boolean", "false"],
       ["Item.destructive", "boolean", "false"],
       ["Item.closeOnSelect", "boolean", "true"],
+      ["Item.onSelect", "() => void", "—"],
+      ["Group / GroupLabel", "parts for grouped items", "—"],
+      ["SubRoot / SubTrigger", "parts for nested submenus", "—"],
     ],
-    code: (locale) => {
-      const text = labels[locale];
-      return `import { DropdownMenu } from "@egcs/newui/actions";
-import { createSignal } from "solid-js";
-
-export function ReportActions() {
-  const [action, setAction] = createSignal("");
-
-  return (
-    <>
-      <DropdownMenu.Root>
-        <DropdownMenu.Trigger>${text.actions}</DropdownMenu.Trigger>
-        <DropdownMenu.Content>
-          <DropdownMenu.Item value="duplicate" onSelect={() => setAction("${text.duplicate}")}>
-            ${text.duplicate}
-          </DropdownMenu.Item>
-          <DropdownMenu.Item value="archive" disabled>${text.archive}</DropdownMenu.Item>
-          <DropdownMenu.Separator />
-          <DropdownMenu.Item value="delete" destructive onSelect={() => setAction("${text.delete}")}>
-            ${text.delete}
-          </DropdownMenu.Item>
-        </DropdownMenu.Content>
-      </DropdownMenu.Root>
-      <p role="status">{action() && "${text.result} · " + action()}</p>
-    </>
-  );
-}`;
-    },
-    preview: DropdownMenuPreview,
+    code: dropdownMenuUsageCode,
+    preview: DropdownMenuUsageExample,
+    examples: dropdownMenuExamples,
   },
   Menubar: {
     summary: componentSummaries.Menubar,
