@@ -1,7 +1,10 @@
 import { componentSummaries } from "../../../../i18n/component-summaries";
 import type { ComponentDocumentation } from "../reference-types";
-import { Example as CurrencyInputExample } from "./currency-input";
-import currencyInputCode from "./currency-input.tsx?raw";
+import {
+  Example as CurrencyInputExample,
+  currencyInputExamples,
+  currencyInputUsageCode,
+} from "./currency-input";
 import { Example as DateInputExample } from "./date-input";
 import dateInputCode from "./date-input.tsx?raw";
 import { Example as DatePickerExample } from "./date-picker";
@@ -26,11 +29,17 @@ export const docs = {
       ["locale", "string", "en-US"],
       ["entryMode", "decimal | minor-unit", "decimal"],
       ["currencyDisplay", "symbol | narrowSymbol | code | none", "symbol"],
+      ["value / defaultValue", "canonical decimal string", "—"],
+      ["onValueChange", "(details: CurrencyValueDetails) => void", "—"],
+      ["min / max", "canonical decimal string", "—"],
+      ["allowNegative", "boolean", "true"],
       ["submitValue", "formatted | raw", "formatted"],
-      ["defaultValue", "decimal string", "empty"],
+      ["size / tone / rounded", "text-control visual options", "md / neutral / false"],
+      ["disabled / readOnly", "boolean", "false"],
     ],
-    code: currencyInputCode,
+    code: currencyInputUsageCode,
     preview: CurrencyInputExample,
+    examples: currencyInputExamples,
   },
   NumberInput: {
     summary: componentSummaries.NumberInput,
