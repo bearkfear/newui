@@ -52,6 +52,14 @@
     border-color: var(--nui-danger-border);
     color: var(--nui-danger-text-strong);
   }
+  .nui-date-control:has(.nui-date-segments[data-invalid]):not([data-disabled])
+    :where(
+      .nui-date-endpoint,
+      [data-type="literal"],
+      [data-placeholder-shown]:not(:focus-visible)
+    ) {
+    color: var(--nui-danger-text);
+  }
   .nui-date-control[data-readonly] {
     background: var(--nui-surface);
     color: var(--nui-foreground);
