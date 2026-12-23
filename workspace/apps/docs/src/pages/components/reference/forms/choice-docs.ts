@@ -1,8 +1,11 @@
 import { componentSummaries } from "../../../../i18n/component-summaries";
 import type { ComponentDocumentation } from "../reference-types";
 import { Example as CheckboxExample, checkboxExamples, checkboxUsageCode } from "./checkbox";
-import { Example as CheckboxGroupExample } from "./checkbox-group";
-import checkboxGroupCode from "./checkbox-group.tsx?raw";
+import {
+  Example as CheckboxGroupExample,
+  checkboxGroupExamples,
+  checkboxGroupUsageCode,
+} from "./checkbox-group";
 import { Example as ColorPickerExample } from "./color-picker";
 import colorPickerCode from "./color-picker.tsx?raw";
 import { Example as FileInputExample } from "./file-input";
@@ -41,18 +44,24 @@ export const docs = {
     summary: componentSummaries.CheckboxGroup,
     usage: {
       "pt-BR":
-        "Use um value diferente em cada Checkbox. Ao escolher um segundo canal neste exemplo, o limite bloqueia a opção restante até que você desmarque uma seleção.",
-      en: "Give each Checkbox a distinct value. After you select a second channel in this example, the limit disables the remaining choice until you clear a selection.",
+        "Use um `value` único em cada `Checkbox.Root` e nomeie o grupo com `CheckboxGroup.Label` (ou `Field.Label` como `span` dentro de `Field.Root`).",
+      en: "Give each `Checkbox.Root` a unique `value` and name the group with `CheckboxGroup.Label` (or `Field.Label` as a `span` inside `Field.Root`).",
     },
     rows: [
       ["value", "string[]", "—"],
       ["defaultValue", "string[]", "[]"],
       ["onValueChange", "(values: string[]) => void", "—"],
       ["maxSelectedValues", "number", "—"],
+      ["orientation", "vertical, horizontal", "vertical"],
+      ["size", "sm, md, lg", "md"],
+      ["tone", "neutral, primary, info, success, warning, danger", "neutral"],
+      ["valid / invalid", "boolean", "false"],
+      ["disabled / readOnly", "boolean", "false"],
       ["name", "string", "—"],
     ],
-    code: checkboxGroupCode,
+    code: checkboxGroupUsageCode,
     preview: CheckboxGroupExample,
+    examples: checkboxGroupExamples,
   },
   ColorPicker: {
     summary: componentSummaries.ColorPicker,
