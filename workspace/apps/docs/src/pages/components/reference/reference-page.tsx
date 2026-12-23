@@ -1,4 +1,4 @@
-import { lazy, Show } from "solid-js";
+import { For, lazy, Show } from "solid-js";
 import { Dynamic } from "solid-js/web";
 import type { Locales } from "../../../i18n/i18n-types";
 import { NotFoundPage } from "../../not-found-page";
@@ -66,6 +66,9 @@ function ComponentReference(props: ReferenceProps & { doc: ComponentDocumentatio
   const entries = () =>
     [
       ["usage", common().usage],
+      ...(props.doc.examples ?? []).map(
+        (example) => [example.id, example.title[props.locale]] as const,
+      ),
       ["api", common().api],
     ] as const;
 
@@ -97,6 +100,19 @@ function ComponentReference(props: ReferenceProps & { doc: ComponentDocumentatio
       >
         <Dynamic component={props.doc.preview} locale={props.locale} />
       </ComponentExample>
+      <For each={props.doc.examples}>
+        {(example) => (
+          <ComponentExample
+            id={example.id}
+            title={example.title[props.locale]}
+            description={example.description[props.locale]}
+            text={text()}
+            code={typeof example.code === "string" ? example.code : example.code(props.locale)}
+          >
+            <Dynamic component={example.preview} locale={props.locale} />
+          </ComponentExample>
+        )}
+      </For>
       <ComponentApi text={text()} rows={props.doc.rows} />
     </ComponentDocPage>
   );
