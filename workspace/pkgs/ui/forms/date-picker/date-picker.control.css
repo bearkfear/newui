@@ -35,7 +35,7 @@
   .nui-date-control .nui-date-input-action {
     width: calc(var(--nui-text-height) - 0.5rem);
     height: calc(var(--nui-text-height) - 0.5rem);
-    border-radius: var(--nui-radius-sm);
+    border-radius: max(0px, calc(var(--nui-text-radius) - 0.25rem));
     color: inherit;
   }
   .nui-date-control .nui-date-input-action:disabled {
