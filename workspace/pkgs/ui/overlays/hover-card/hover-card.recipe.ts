@@ -7,7 +7,7 @@ export const hoverCardRecipe = tv({
     positioner:
       "nui-hover-card-positioner nui:w-[min(var(--nui-hover-card-width),calc(100vw-2rem))] nui:[--arrow-size:8px] nui:[--arrow-background:var(--nui-background)]",
     content:
-      "nui-hover-card-content nui:flex nui:max-h-[min(var(--available-height,100dvh),calc(100dvh-2rem))] nui:w-full nui:min-w-0 nui:max-w-[calc(100vw-2rem)] nui:flex-col nui:rounded-xl nui:border nui:border-border nui:bg-background nui:text-foreground nui:wrap-anywhere nui:shadow-[var(--nui-hover-card-shadow)] nui:outline-none",
+      "nui-hover-card-content nui:relative nui:flex nui:max-h-[min(var(--available-height,100dvh),calc(100dvh-2rem))] nui:w-full nui:min-w-0 nui:max-w-[calc(100vw-2rem)] nui:flex-col nui:rounded-xl nui:border nui:border-border nui:bg-background nui:text-foreground nui:wrap-anywhere nui:shadow-[var(--nui-hover-card-shadow)] nui:outline-none",
     body: "nui:grid nui:min-h-0 nui:gap-3 nui:overflow-y-auto nui:overscroll-contain nui:p-5 nui:text-sm nui:leading-relaxed",
   },
 });
