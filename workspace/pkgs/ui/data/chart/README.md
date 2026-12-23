@@ -38,7 +38,7 @@ Use `labels` to translate the legend, data disclosure and table labels. The titl
 
 Each chart is a figure with a caption, visible legend, and keyboard-accessible View data disclosure containing a native Table. The decorative SVG is hidden from screen readers; the table supplies the data alternative. XY hover details list the category and all series, using DOM text nodes rather than interpolated HTML. The donut's legend and table supply category names and values. Tooltips stay inside the plot boundary; value tables scroll horizontally on narrow screens. Chart geometry and tooltip transitions are not animated, including for reduced-motion users.
 
-The initial chart entry is intended for client rendering. Server rendering/hydration has not been validated for the DOM-compiled upstream Solid adapter; it remains a separate distribution task. The main library entry retains its existing support scope. Both upstream packages use Apache-2.0 licensing and retain their own license files as external dependencies.
+The `@egcs/newui/charts` entry is safe to import during server rendering (such as SolidStart SSR). On the server, charts render their figure, caption, legend, reserved plot height, and accessible data table; the Unovis SVG visualization loads lazily on the client after mount. The main library entry retains its existing support scope. Both upstream packages use Apache-2.0 licensing and retain their own license files as external dependencies.
 
 ## Review and size
 

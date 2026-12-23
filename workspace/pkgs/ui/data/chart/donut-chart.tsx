@@ -1,10 +1,10 @@
-import { VisDonut } from "@unovis/solid/components/donut";
-import { VisSingleContainer } from "@unovis/solid/containers/single-container";
-import { createMemo, splitProps } from "solid-js";
+import { createMemo, Show, splitProps } from "solid-js";
+import { useClientPlot } from "./chart.client";
 import { ChartFrame } from "./chart.frame";
-import { chartColor, formatChartValue } from "./chart.helpers";
+import { chartColor } from "./chart.helpers";
 import type { DonutChartProps } from "./chart.types";
 import { ChartData } from "./chart-data";
+import type { DonutChartPlotProps } from "./donut-chart.plot";
 
 /**
  * Shows nonnegative values as parts of a whole and includes a readable data table.
@@ -29,6 +29,9 @@ export function DonutChart<Datum>(props: DonutChartProps<Datum>) {
   );
   const total = () => slices().reduce((sum, datum) => sum + local.value(datum), 0);
   const series = () => [{ label: local.valueLabel ?? "Value", value: local.value }];
+  const plot = useClientPlot<DonutChartPlotProps<Datum>>(() =>
+    import("./donut-chart.plot").then((module) => module.DonutChartPlot),
+  );
   return (
     <ChartFrame
       {...rest}
@@ -43,19 +46,11 @@ export function DonutChart<Datum>(props: DonutChartProps<Datum>) {
       empty={total() <= 0}
       dataTable={<ChartData {...local} data={slices()} series={series()} />}
     >
-      <VisSingleContainer height={local.height ?? 260} duration={0}>
-        <VisDonut
-          data={slices()}
-          value={local.value}
-          color={(datum, index) => chartColor(local.tone?.(datum), index)}
-          arcWidth={32}
-          cornerRadius={3}
-          padAngle={0.025}
-          duration={0}
-          centralLabel={(local.valueFormat ?? formatChartValue)(total())}
-          centralSubLabel={local.valueLabel ?? "Total"}
-        />
-      </VisSingleContainer>
+      <Show when={plot()} keyed>
+        {(Plot) => (
+          <Plot chart={local} slices={slices()} total={total()} height={local.height ?? 260} />
+        )}
+      </Show>
     </ChartFrame>
   );
 }
