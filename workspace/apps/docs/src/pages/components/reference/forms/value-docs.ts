@@ -6,8 +6,11 @@ import {
   currencyInputUsageCode,
 } from "./currency-input";
 import { Example as DateInputExample, dateInputExamples, dateInputUsageCode } from "./date-input";
-import { Example as DatePickerExample } from "./date-picker";
-import datePickerCode from "./date-picker.tsx?raw";
+import {
+  Example as DatePickerExample,
+  datePickerExamples,
+  datePickerUsageCode,
+} from "./date-picker";
 import { Example as DateRangePickerExample } from "./date-range-picker";
 import dateRangePickerCode from "./date-range-picker.tsx?raw";
 import { Example as LocaleProviderExample } from "./locale-provider";
@@ -85,18 +88,26 @@ export const docs = {
     summary: componentSummaries.DatePicker,
     usage: {
       "pt-BR":
-        "Use Input, Trigger e ClearTrigger dentro do Control. Content inclui o calendário e o posicionamento do popover.",
-      en: "Compose Input, Trigger, and ClearTrigger inside Control. Content supplies the calendar and popup positioning.",
+        "Componha `Input`, `Trigger` e `ClearTrigger` dentro de `Control`. `Content` fornece o calendário e o posicionamento do popover.",
+      en: "Compose `Input`, `Trigger`, and `ClearTrigger` inside `Control`. `Content` supplies the calendar and popup positioning.",
     },
     rows: [
-      ["value / defaultValue", "DateSelection", "—"],
-      ["closeOnSelect", "boolean", "true"],
+      ["value / defaultValue", "DateSelection (CalendarDate[])", "—"],
+      ["onValueChange", "(details: DateValueChangeDetails) => void", "—"],
+      ["locale", "string", "provider or en-US"],
       ["min / max", "CalendarDate", "—"],
       ["isDateUnavailable", "(date, locale) => boolean", "—"],
-      ["locale", "string", "provider or en-US"],
+      ["numOfMonths", "1 | 2", "1"],
+      ["startOfWeek", "0..6 (Sunday..Saturday)", "locale default"],
+      ["closeOnSelect", "boolean", "true"],
+      ["open / onOpenChange", "boolean / ({ open }) => void", "—"],
+      ["size / tone / rounded", "text-control visual options", "md / neutral / false"],
+      ["valid / invalid / disabled / readOnly", "boolean", "false"],
+      ["name", "string", "—"],
     ],
-    code: datePickerCode,
+    code: datePickerUsageCode,
     preview: DatePickerExample,
+    examples: datePickerExamples,
   },
   DateRangePicker: {
     summary: componentSummaries.DateRangePicker,
