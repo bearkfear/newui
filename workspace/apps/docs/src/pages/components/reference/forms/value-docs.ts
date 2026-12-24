@@ -11,8 +11,11 @@ import {
   datePickerExamples,
   datePickerUsageCode,
 } from "./date-picker";
-import { Example as DateRangePickerExample } from "./date-range-picker";
-import dateRangePickerCode from "./date-range-picker.tsx?raw";
+import {
+  Example as DateRangePickerExample,
+  dateRangePickerExamples,
+  dateRangePickerUsageCode,
+} from "./date-range-picker";
 import { Example as LocaleProviderExample } from "./locale-provider";
 import localeProviderCode from "./locale-provider.tsx?raw";
 import { Example as NumberInputExample } from "./number-input";
@@ -117,14 +120,23 @@ export const docs = {
       en: "Use `index={0}` for the start input and `index={1}` for the end input. The form receives each endpoint separately, for example as `trip[start]` and `trip[end]`.",
     },
     rows: [
-      ["value / defaultValue", "DateSelection", "—"],
-      ["names", "readonly [string, string]", "derived from name"],
+      ["value / defaultValue", "DateSelection ((CalendarDate | null)[])", "—"],
+      ["onValueChange", "(details: DateValueChangeDetails) => void", "—"],
+      ["locale", "string", "provider or en-US"],
+      ["name", "string", "—"],
+      ["names", "{ start: string; end: string }", "derived from name"],
+      ["min / max", "CalendarDate", "—"],
+      ["isDateUnavailable", "(date, locale) => boolean", "—"],
       ["numOfMonths", "1 | 2", "1"],
+      ["startOfWeek", "0..6 (Sunday..Saturday)", "locale default"],
       ["closeOnSelect", "boolean", "true"],
       ["index (Input)", "0 | 1", "0"],
+      ["size / tone / rounded", "text-control visual options", "md / neutral / false"],
+      ["valid / invalid / disabled / readOnly", "boolean", "false"],
     ],
-    code: dateRangePickerCode,
+    code: dateRangePickerUsageCode,
     preview: DateRangePickerExample,
+    examples: dateRangePickerExamples,
   },
   LocaleProvider: {
     summary: componentSummaries.LocaleProvider,
