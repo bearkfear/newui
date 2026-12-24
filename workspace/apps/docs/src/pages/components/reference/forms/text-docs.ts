@@ -8,8 +8,11 @@ import {
   inputGroupExamples,
   inputGroupUsageCode,
 } from "./input-group";
-import { Example as MaskedInputExample } from "./masked-input";
-import maskedInputCode from "./masked-input.tsx?raw";
+import {
+  Example as MaskedInputExample,
+  maskedInputExamples,
+  maskedInputUsageCode,
+} from "./masked-input";
 import richTextEditorCode from "./rich-text-editor.tsx?raw";
 import { Example as TextareaExample } from "./textarea";
 import textareaCode from "./textarea.tsx?raw";
@@ -95,13 +98,18 @@ export const docs = {
     },
     rows: [
       ["mask", "string | readonly string[]", "required"],
-      ["tokens", "InputMaskTokens", "built-in tokens"],
-      ["value / defaultValue", "raw string", "empty"],
-      ["onValueChange", "(details) => void", "—"],
+      ["tokens", "InputMaskTokens", "built-in (#, X, S, A, a)"],
+      ["value / defaultValue", "raw string", "—"],
+      ["onValueChange", "(details: InputMaskValueDetails) => void", "—"],
+      ["type", "text | tel", "text"],
       ["submitValue", "formatted | raw", "formatted"],
+      ["size / tone / rounded", "text-control visual options", "md / neutral / false"],
+      ["valid / invalid / loading", "boolean", "false"],
+      ["disabled / readOnly", "boolean", "false"],
     ],
-    code: maskedInputCode,
+    code: maskedInputUsageCode,
     preview: MaskedInputExample,
+    examples: maskedInputExamples,
   },
   RichTextEditor: {
     summary: componentSummaries.RichTextEditor,
