@@ -21,8 +21,11 @@ import {
   localeProviderExamples,
   localeProviderUsageCode,
 } from "./locale-provider";
-import { Example as NumberInputExample } from "./number-input";
-import numberInputCode from "./number-input.tsx?raw";
+import {
+  Example as NumberInputExample,
+  numberInputExamples,
+  numberInputUsageCode,
+} from "./number-input";
 
 export const docs = {
   CurrencyInput: {
@@ -59,13 +62,21 @@ export const docs = {
     rows: [
       ["locale", "string", "en-US"],
       ["useGrouping", "boolean", "true"],
-      ["min / max", "decimal string", "—"],
+      ["minimumFractionDigits", "number", "0"],
       ["maximumFractionDigits", "number", "max(6, minimumFractionDigits)"],
+      ["maximumIntegerDigits", "number", "30"],
       ["allowNegative", "boolean", "true"],
+      ["min / max", "canonical decimal string", "—"],
+      ["value / defaultValue", "canonical decimal string", "—"],
+      ["onValueChange", "(details: NumberValueDetails) => void", "—"],
+      ["textAlign", "left | center | right", "right"],
       ["submitValue", "formatted | raw", "formatted"],
+      ["size / tone / rounded", "text-control visual options", "md / neutral / false"],
+      ["disabled / readOnly", "boolean", "false"],
     ],
-    code: numberInputCode,
+    code: numberInputUsageCode,
     preview: NumberInputExample,
+    examples: numberInputExamples,
   },
   DateInput: {
     summary: componentSummaries.DateInput,
