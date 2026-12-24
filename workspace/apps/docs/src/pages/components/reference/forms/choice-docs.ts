@@ -11,8 +11,7 @@ import {
   colorPickerExamples,
   colorPickerUsageCode,
 } from "./color-picker";
-import { Example as FileInputExample } from "./file-input";
-import fileInputCode from "./file-input.tsx?raw";
+import { Example as FileInputExample, fileInputExamples, fileInputUsageCode } from "./file-input";
 import { Example as RadioGroupExample } from "./radio-group";
 import radioGroupCode from "./radio-group.tsx?raw";
 import { Example as SelectExample } from "./select";
@@ -102,11 +101,17 @@ export const docs = {
       ["accept", "string | MIME type map", "—"],
       ["multiple", "boolean", "false"],
       ["maxFiles", "number", "1 in single-file mode"],
+      ["minFileSize / maxFileSize", "number (bytes)", "—"],
+      ["acceptedFiles / defaultAcceptedFiles", "File[]", "—"],
       ["onFileChange", "(details) => void", "—"],
+      ["onFileAccept / onFileReject", "(details) => void", "—"],
+      ["size / tone / rounded", "text-control visual options", "md / neutral / false"],
+      ["valid / invalid / loading / disabled / readOnly", "boolean", "false"],
       ["name", "string", "—"],
     ],
-    code: fileInputCode,
+    code: fileInputUsageCode,
     preview: FileInputExample,
+    examples: fileInputExamples,
   },
   RadioGroup: {
     summary: componentSummaries.RadioGroup,
