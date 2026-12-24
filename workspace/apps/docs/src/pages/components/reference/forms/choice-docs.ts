@@ -17,8 +17,7 @@ import {
   radioGroupExamples,
   radioGroupUsageCode,
 } from "./radio-group";
-import { Example as SelectExample } from "./select";
-import selectCode from "./select.tsx?raw";
+import { Example as SelectExample, selectExamples, selectUsageCode } from "./select";
 import { Example as SwitchExample } from "./switch";
 import switchCode from "./switch.tsx?raw";
 
@@ -144,19 +143,25 @@ export const docs = {
     summary: componentSummaries.Select,
     usage: {
       "pt-BR":
-        "Crie a coleção com `createListCollection` e valores únicos. O valor selecionado é sempre um vetor de strings, inclusive na seleção simples.",
-      en: "Create the collection with `createListCollection` and unique values. Selection is always an array of strings, including in single-select mode.",
+        "Crie a coleção com `createListCollection` e valores únicos. O valor selecionado é sempre um vetor de strings, inclusive na seleção simples. Para incluir `Select.ClearTrigger`, envolva o gatilho e o botão em `Select.Control`.",
+      en: "Create the collection with `createListCollection` and unique values. Selection is always an array of strings, including in single-select mode. To include `Select.ClearTrigger`, place it beside `Select.Trigger` inside `Select.Control`.",
     },
     rows: [
       ["collection", "ListCollection", "required"],
       ["value / defaultValue", "string[]", "[]"],
-      ["onValueChange", "(details) => void", "—"],
+      ["onValueChange", "(details: SelectValueChangeDetails) => void", "—"],
       ["multiple", "boolean", "false"],
       ["closeOnSelect", "boolean", "true in single-select mode"],
-      ["name", "string", "—"],
+      ["deselectable", "boolean", "false"],
+      ["size / tone / rounded", "text-control visual options", "md / neutral / false"],
+      ["valid / invalid / loading", "boolean", "false"],
+      ["disabled / readOnly / required", "boolean", "false"],
+      ["name / form", "string", "—"],
+      ["mount (Content)", "HTMLElement", "document.body"],
     ],
-    code: selectCode,
+    code: selectUsageCode,
     preview: SelectExample,
+    examples: selectExamples,
   },
   Switch: {
     summary: componentSummaries.Switch,
