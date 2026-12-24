@@ -5,7 +5,7 @@ Click or tap disclosure for interactive content, using Ark UI Solid Popover. Ark
 ## API
 
 - `Root`: Ark props, including controlled `open` / `onOpenChange`, `defaultOpen`, `autoFocus`, `initialFocusEl`, `finalFocusEl`, `restoreFocus`, `modal`, and dismissal callbacks. Defaults to nonmodal behavior with lazy mounting and exit unmounting. Keep Root mounted while changing state.
-- Root `positioning` merges with `placement: "bottom-start"`, `gutter: 8`, `strategy: "fixed"`, and `overflowPadding: 16`. Use `sameWidth` to match the trigger or Anchor width.
+- Root `positioning` merges with `placement: "bottom-start"`, `gutter: 8`, `strategy: "fixed"`, `overflowPadding: 16`, and `arrowPadding: 16`. Use `sameWidth` to match the trigger or Anchor width.
 - `Trigger`: Ark button with native props, events, refs, and render-function `asChild` for Button composition. `Anchor` optionally positions relative to another element.
 - `Content`: includes Portal, Positioner, Surface, and an arrow by default. `showArrow={false}` removes the arrow; optional `mount` selects the portal destination. Other props go to Ark content. Supply a Title or Content `aria-label` for an accessible name.
 - `Header`, `Title`, `Description`, `Body`, `Footer`: optional composition parts. Header and footer use compact surface styling; Body scrolls while they stay visible. Description should be short; put longer structured content in Body.
