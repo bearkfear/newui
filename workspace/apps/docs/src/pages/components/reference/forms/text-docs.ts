@@ -2,8 +2,7 @@ import { lazy } from "solid-js";
 import { componentSummaries } from "../../../../i18n/component-summaries";
 import type { ComponentDocumentation } from "../reference-types";
 import { Example as FieldExample, fieldExamples, fieldUsageCode } from "./field";
-import { Example as InputExample } from "./input";
-import inputCode from "./input.tsx?raw";
+import { Example as InputExample, inputExamples, inputUsageCode } from "./input";
 import { Example as InputGroupExample } from "./input-group";
 import inputGroupCode from "./input-group.tsx?raw";
 import { Example as MaskedInputExample } from "./masked-input";
@@ -50,12 +49,17 @@ export const docs = {
     rows: [
       ["type", "text | email | password | search | tel | url", "text"],
       ["size", "sm | md | lg", "md"],
+      ["tone", "neutral | primary | info | success | warning | danger", "neutral"],
+      ["rounded", "boolean", "false"],
       ["htmlSize", "number", "—"],
       ["value / defaultValue", "string", "—"],
       ["onInput", "native input handler", "—"],
+      ["valid / invalid / loading", "boolean", "false"],
+      ["disabled / readOnly", "boolean", "false"],
     ],
-    code: inputCode,
+    code: inputUsageCode,
     preview: InputExample,
+    examples: inputExamples,
   },
   InputGroup: {
     summary: componentSummaries.InputGroup,
