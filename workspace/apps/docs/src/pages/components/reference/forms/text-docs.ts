@@ -3,8 +3,11 @@ import { componentSummaries } from "../../../../i18n/component-summaries";
 import type { ComponentDocumentation } from "../reference-types";
 import { Example as FieldExample, fieldExamples, fieldUsageCode } from "./field";
 import { Example as InputExample, inputExamples, inputUsageCode } from "./input";
-import { Example as InputGroupExample } from "./input-group";
-import inputGroupCode from "./input-group.tsx?raw";
+import {
+  Example as InputGroupExample,
+  inputGroupExamples,
+  inputGroupUsageCode,
+} from "./input-group";
 import { Example as MaskedInputExample } from "./masked-input";
 import maskedInputCode from "./masked-input.tsx?raw";
 import richTextEditorCode from "./rich-text-editor.tsx?raw";
@@ -71,12 +74,17 @@ export const docs = {
     rows: [
       ["attached", "boolean", "false"],
       ["size", "sm | md | lg", "md"],
-      ["loading", "boolean", "false"],
+      ["tone", "neutral | primary | info | success | warning | danger", "neutral"],
+      ["rounded", "boolean", "false"],
+      ["valid / invalid / loading", "boolean", "false"],
+      ["disabled / readOnly", "boolean", "false"],
       ["placement (Icon / Addon)", "start | end", "start"],
       ["placement (Action)", "start | end", "end"],
+      ["label (Loading)", "string", '"Checking…"'],
     ],
-    code: inputGroupCode,
+    code: inputGroupUsageCode,
     preview: InputGroupExample,
+    examples: inputGroupExamples,
   },
   MaskedInput: {
     summary: componentSummaries.MaskedInput,
