@@ -13,12 +13,30 @@ import {
   maskedInputExamples,
   maskedInputUsageCode,
 } from "./masked-input";
-import richTextEditorCode from "./rich-text-editor.tsx?raw";
+import {
+  richTextEditorControlledCode,
+  richTextEditorFormCode,
+  richTextEditorStatesCode,
+  richTextEditorToolbarCode,
+  richTextEditorUsageCode,
+} from "./rich-text-editor-copy";
 import { Example as TextareaExample } from "./textarea";
 import textareaCode from "./textarea.tsx?raw";
 
 const RichTextEditorExample = lazy(() =>
   import("./rich-text-editor").then((module) => ({ default: module.Example })),
+);
+const RichTextToolbarExample = lazy(() =>
+  import("./rich-text-editor").then((module) => ({ default: module.RichTextToolbarExample })),
+);
+const RichTextControlledExample = lazy(() =>
+  import("./rich-text-editor").then((module) => ({ default: module.RichTextControlledExample })),
+);
+const RichTextFormExample = lazy(() =>
+  import("./rich-text-editor").then((module) => ({ default: module.RichTextFormExample })),
+);
+const RichTextStatesExample = lazy(() =>
+  import("./rich-text-editor").then((module) => ({ default: module.RichTextStatesExample })),
 );
 
 export const docs = {
@@ -115,18 +133,70 @@ export const docs = {
     summary: componentSummaries.RichTextEditor,
     usage: {
       "pt-BR":
-        "Monte Content para renderizar o editor. Componha Toolbar com as ações necessárias e use CharacterCount para exibir o total de caracteres. Salve o documento JSON de `onValueChange` como representação canônica.",
-      en: "Mount Content to render the editor. Compose Toolbar with the actions you need and use CharacterCount to display the total. Persist the JSON document from `onValueChange` as the canonical representation.",
+        "Monte `Content` para renderizar o editor. Componha `Toolbar` com as ações necessárias (ou omita seus filhos para usar a barra padrão) e use `CharacterCount` para exibir o total de caracteres. Salve o documento JSON de `onValueChange` como representação canônica.",
+      en: "Mount `Content` to render the editor. Compose `Toolbar` with the actions you need (or omit its children for the default toolbar) and use `CharacterCount` to display the total. Persist the JSON document from `onValueChange` as the canonical representation.",
     },
     rows: [
-      ["value / defaultValue", "RichTextDocument", "empty document"],
+      ["value / defaultValue", "RichTextDocument (JSON)", "empty document"],
       ["onValueChange", "(details: RichTextValueDetails) => void", "—"],
-      ["name", "string", "—"],
-      ["submitValue", "json | html | text", "json"],
+      ["placeholder", "string", "—"],
       ["maxCharacters", "number", "—"],
+      ["submitValue", "json | html | text", "json"],
+      ["imagePaste", '"embedded" | (file: File) => Promise<string>', "disabled"],
+      ["onImagePasteError", "(error: unknown, file: File) => void", "—"],
+      ["size / tone / rounded", "text-control visual options", "md / neutral / false"],
+      ["valid / invalid / loading", "boolean", "false"],
+      ["disabled / readOnly / required", "boolean", "false"],
+      ["name / form", "string", "—"],
     ],
-    code: richTextEditorCode,
+    code: richTextEditorUsageCode,
     preview: RichTextEditorExample,
+    examples: [
+      {
+        id: "default-toolbar",
+        title: { "pt-BR": "Barra de ferramentas padrão", en: "Default toolbar" },
+        description: {
+          "pt-BR":
+            "Renderize `<RichTextEditor.Toolbar />` sem filhos para expor o conjunto padrão de formatação em linha, títulos (`h2`, `h3`), listas, citação, bloco de código, separador e desfazer/refazer.",
+          en: "Render `<RichTextEditor.Toolbar />` without children to expose the default set of inline marks, headings (`h2`, `h3`), lists, blockquote, code block, horizontal rule, and undo/redo.",
+        },
+        code: richTextEditorToolbarCode,
+        preview: RichTextToolbarExample,
+      },
+      {
+        id: "controlled",
+        title: { "pt-BR": "Valor controlado e saída", en: "Controlled value and output" },
+        description: {
+          "pt-BR":
+            "Controle o documento com `value` e `onValueChange`. Cada alteração emite o JSON canônico (`value`), além de `html` normalizado, `text` puro e o indicador booleano `empty`.",
+          en: "Control the document with `value` and `onValueChange`. Each change emits canonical JSON (`value`) along with normalized `html`, plain `text`, and the boolean `empty` flag.",
+        },
+        code: richTextEditorControlledCode,
+        preview: RichTextControlledExample,
+      },
+      {
+        id: "form-submit",
+        title: { "pt-BR": "Envio em formulário e validação", en: "Form submission and validation" },
+        description: {
+          "pt-BR":
+            "Com `name`, o editor inclui um campo oculto controlado por `submitValue` (`json`, `html` ou `text`). Como não há validação nativa de conteúdo rico, use `details.empty` junto com `Field.Root` para validar o envio.",
+          en: "With `name`, the editor includes a hidden form field controlled by `submitValue` (`json`, `html`, or `text`). Because rich text has no native constraint validation, combine `details.empty` with `Field.Root` to validate submission.",
+        },
+        code: richTextEditorFormCode,
+        preview: RichTextFormExample,
+      },
+      {
+        id: "states",
+        title: { "pt-BR": "Tamanhos e estados", en: "Sizes and states" },
+        description: {
+          "pt-BR":
+            "O editor compartilha `size`, `valid`, `invalid`, `readOnly` e `disabled` com `Field.Root`. Em `readOnly`, o conteúdo continua selecionável sem permitir edição.",
+          en: "The editor shares `size`, `valid`, `invalid`, `readOnly`, and `disabled` with `Field.Root`. In `readOnly`, content stays selectable while editing is blocked.",
+        },
+        code: richTextEditorStatesCode,
+        preview: RichTextStatesExample,
+      },
+    ],
   },
   Textarea: {
     summary: componentSummaries.Textarea,
