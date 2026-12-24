@@ -1,8 +1,7 @@
 import { lazy } from "solid-js";
 import { componentSummaries } from "../../../../i18n/component-summaries";
 import type { ComponentDocumentation } from "../reference-types";
-import { Example as FieldExample } from "./field";
-import fieldCode from "./field.tsx?raw";
+import { Example as FieldExample, fieldExamples, fieldUsageCode } from "./field";
 import { Example as InputExample } from "./input";
 import inputCode from "./input.tsx?raw";
 import { Example as InputGroupExample } from "./input-group";
@@ -22,19 +21,24 @@ export const docs = {
     summary: componentSummaries.Field,
     usage: {
       "pt-BR":
-        "Field propaga estados como required e invalid ao controle. Corrija o e-mail neste exemplo para remover a mensagem de erro.",
-      en: "Field passes states such as required and invalid to its control. Correct the email in this example to clear the error message.",
+        "Field propaga estados como required, invalid e valid ao controle e exibe apenas uma mensagem por vez. Complete o domínio do e-mail para ver `ErrorText` dar lugar a `SuccessText`, ou limpe o campo para ver `Description`.",
+      en: "Field passes states such as required, invalid, and valid to its control and shows one message at a time. Complete the email domain to see `ErrorText` switch to `SuccessText`, or clear the field to see `Description`.",
     },
     rows: [
+      ["id", "string", "auto-generated"],
+      ["orientation", "vertical | horizontal", "vertical"],
       ["required", "boolean", "false"],
       ["invalid", "boolean", "false"],
       ["valid", "boolean", "false"],
       ["disabled", "boolean", "false"],
       ["readOnly", "boolean", "false"],
-      ["size", "sm | md | lg", "md"],
+      ["loading", "boolean", "false"],
+      ["size / tone / rounded", "text-control visual options", "md / neutral / false"],
+      ["fallback (RequiredIndicator)", "JSX.Element", "—"],
     ],
-    code: fieldCode,
+    code: fieldUsageCode,
     preview: FieldExample,
+    examples: fieldExamples,
   },
   Input: {
     summary: componentSummaries.Input,
