@@ -50,9 +50,9 @@ export const tabsRecipe = tv({
       },
     },
     align: {
-      start: { list: "nui:justify-start" },
-      center: { list: "nui:justify-center" },
-      end: { list: "nui:justify-end" },
+      start: { list: "nui-tabs-align-start" },
+      center: { list: "nui-tabs-align-center" },
+      end: { list: "nui-tabs-align-end" },
     },
     fullWidth: { true: { list: "nui-tabs-full" } },
   },

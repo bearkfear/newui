@@ -8,10 +8,14 @@
     justify-content: safe start;
     color: var(--nui-tabs-foreground, var(--nui-muted-foreground));
   }
-  .nui-tabs-list.nui\:justify-center {
+  .nui-tabs-list,
+  .nui-tabs-list.nui-tabs-align-start {
+    justify-content: safe start;
+  }
+  .nui-tabs-list.nui-tabs-align-center {
     justify-content: safe center;
   }
-  .nui-tabs-list.nui\:justify-end {
+  .nui-tabs-list.nui-tabs-align-end {
     justify-content: safe end;
   }
   .nui-tabs-trigger {
