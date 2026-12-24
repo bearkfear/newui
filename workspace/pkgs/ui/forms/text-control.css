@@ -20,6 +20,11 @@
   input.nui-text-control {
     height: var(--nui-text-height);
   }
+  input.nui-text-control:where([size]) {
+    width: auto;
+    max-width: 100%;
+    justify-self: start;
+  }
   textarea.nui-text-control {
     display: block;
     padding-block: 0.625rem;
