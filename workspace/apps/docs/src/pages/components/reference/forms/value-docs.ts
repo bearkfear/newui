@@ -16,8 +16,11 @@ import {
   dateRangePickerExamples,
   dateRangePickerUsageCode,
 } from "./date-range-picker";
-import { Example as LocaleProviderExample } from "./locale-provider";
-import localeProviderCode from "./locale-provider.tsx?raw";
+import {
+  Example as LocaleProviderExample,
+  localeProviderExamples,
+  localeProviderUsageCode,
+} from "./locale-provider";
 import { Example as NumberInputExample } from "./number-input";
 import numberInputCode from "./number-input.tsx?raw";
 
@@ -142,15 +145,15 @@ export const docs = {
     summary: componentSummaries.LocaleProvider,
     usage: {
       "pt-BR":
-        "O primeiro DateInput herda o locale do provedor. O segundo mostra a mesma data em francês ao definir seu próprio `locale`. A data civil continua a mesma.",
-      en: "The first DateInput inherits the provider locale. The second displays the same date in French by setting its own `locale`. The underlying calendar date stays the same.",
+        "O primeiro DateInput herda o locale do provedor. O segundo mostra a mesma data em francês ao definir seu próprio `locale`. A data civil continua a mesma e a direção de texto (`dir`) é derivada automaticamente do locale.",
+      en: "The first DateInput inherits the provider locale. The second displays the same date in French by setting its own `locale`. The underlying calendar date stays the same and text direction (`dir`) is derived automatically from the locale.",
     },
     rows: [
-      ["locale", "BCP 47 locale tag", "en-US"],
-      ["dir", "ltr | rtl", "ltr"],
+      ["locale", "BCP 47 locale tag", "required (en-US fallback without provider)"],
       ["children", "JSX.Element", "—"],
     ],
-    code: localeProviderCode,
+    code: localeProviderUsageCode,
     preview: LocaleProviderExample,
+    examples: localeProviderExamples,
   },
 } satisfies Record<string, ComponentDocumentation>;
