@@ -1,4 +1,5 @@
 import { componentSummaries } from "../../../i18n/component-summaries";
+import { Example as TabsExample, tabsExamples, tabsUsageCode } from "./navigation-examples/tabs";
 import {
   BreadcrumbPreview,
   labels,
@@ -10,7 +11,6 @@ import {
   pages,
   SidebarPreview,
   StepsPreview,
-  TabsPreview,
   VerticalMenuPreview,
 } from "./navigation-previews";
 import type { ComponentDocumentation } from "./reference-types";
@@ -277,25 +277,19 @@ export function ProjectSetup() {
     },
     rows: [
       ["Root.variant", "underline | boxed | toggle | rounded | segmented", "underline"],
+      ["Root.tone", "neutral | primary | info | success | warning | danger", "primary"],
       ["Root.size", "sm | md | lg | xl", "md"],
+      ["Root.align", "start | center | end", "start"],
+      ["Root.fullWidth", "boolean", "false"],
       ["Root.defaultValue / value", "string", "—"],
+      ["Root.onValueChange", "({ value }) => void", "—"],
       ["Root.activationMode", "automatic | manual", "automatic"],
+      ["Root.lazyMount / unmountOnExit", "boolean", "true / false"],
       ["Trigger.disabled", "boolean", "false"],
     ],
-    code: (locale) => {
-      const text = labels[locale];
-      return `import { Tabs } from "@egcs/newui/navigation";
-
-<Tabs.Root defaultValue="overview" variant="segmented">
-  <Tabs.List aria-label="${text.sections}">
-    <Tabs.Trigger value="overview">${text.overview}</Tabs.Trigger>
-    <Tabs.Trigger value="activity">${text.activity}</Tabs.Trigger>
-  </Tabs.List>
-  <Tabs.Content value="overview">${text.overviewBody}</Tabs.Content>
-  <Tabs.Content value="activity">${text.activityBody}</Tabs.Content>
-</Tabs.Root>`;
-    },
-    preview: TabsPreview,
+    code: tabsUsageCode,
+    preview: TabsExample,
+    examples: tabsExamples,
   },
   VerticalMenu: {
     summary: componentSummaries.VerticalMenu,
