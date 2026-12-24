@@ -12,8 +12,11 @@ import {
   colorPickerUsageCode,
 } from "./color-picker";
 import { Example as FileInputExample, fileInputExamples, fileInputUsageCode } from "./file-input";
-import { Example as RadioGroupExample } from "./radio-group";
-import radioGroupCode from "./radio-group.tsx?raw";
+import {
+  Example as RadioGroupExample,
+  radioGroupExamples,
+  radioGroupUsageCode,
+} from "./radio-group";
 import { Example as SelectExample } from "./select";
 import selectCode from "./select.tsx?raw";
 import { Example as SwitchExample } from "./switch";
@@ -117,18 +120,25 @@ export const docs = {
     summary: componentSummaries.RadioGroup,
     usage: {
       "pt-BR":
-        "Cada Item já inclui a entrada de rádio nativa. Use um valor único por opção e as setas para mover a seleção entre as opções do grupo.",
-      en: "Each Item already includes its native radio input. Use a unique value per choice and the arrow keys to move selection within the group.",
+        'Cada `RadioGroup.Item` já inclui o input nativo de rádio e renderiza um `<label>` (não aninhe outros elementos interativos). Dentro de `Field.Root`, use `Field.Label` como `span` via `asChild` e omita `RadioGroup.Label`. Para controles compactos, use `variant="segmented"`.',
+      en: 'Each `RadioGroup.Item` already includes its native radio input and renders a `<label>` (do not nest other interactive elements). Inside `Field.Root`, render `Field.Label` as a `span` via `asChild` and omit `RadioGroup.Label`. For compact settings, use `variant="segmented"`.',
     },
     rows: [
       ["value / defaultValue", "string | null", "null"],
-      ["onValueChange", "(details) => void", "—"],
-      ["name", "string", "—"],
+      ["onValueChange", "(details: { value: string | null }) => void", "—"],
       ["variant", "default | segmented", "default"],
-      ["readOnly", "boolean", "false"],
+      ["orientation", "vertical | horizontal", "vertical"],
+      ["size", "sm, md, lg", "md"],
+      ["tone", "neutral, primary, info, success, warning, danger", "neutral"],
+      ["valid / invalid", "boolean", "false"],
+      ["disabled / readOnly", "boolean", "false"],
+      ["required", "boolean", "false"],
+      ["name / form", "string", "—"],
+      ["disabled / invalid (Item)", "boolean", "false"],
     ],
-    code: radioGroupCode,
+    code: radioGroupUsageCode,
     preview: RadioGroupExample,
+    examples: radioGroupExamples,
   },
   Select: {
     summary: componentSummaries.Select,
