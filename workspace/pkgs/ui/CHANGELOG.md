@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.5.2
+
+### Fixed
+
+- Make `DateRangePicker` fill available width by default and wrap cleanly across `sm`, `md`, and `lg` using per-size container thresholds (#32).
+- Match rounded control radius on `DatePicker` action buttons and follow field tone on date literals, placeholders, and range endpoints.
+- Honor native `htmlSize` width on `Input` inside flex and grid fields, and omit the `readOnly` attribute when `false` on native text inputs.
+- Preserve safe `justify-content` on aligned `Tabs` lists and set default `arrowPadding` on `HoverCard` and `Popover`.
+
+### Documentation
+
+- Expand interactive examples and API reference tables for Actions (`ContextMenu`, `DropdownMenu`, `Menubar`), Navigation (`Tabs`), and Forms (`Checkbox`, `CheckboxGroup`, `ColorPicker`, `CurrencyInput`, `DateInput`, `DatePicker`, `DateRangePicker`, `Field`, `FileInput`, `Input`, `InputGroup`, `LocaleProvider`, `MaskedInput`, `NumberInput`, `RadioGroup`, `RichTextEditor`, `Select`, `Switch`), and display the package version in the docs navbar and footer.
+
 ## 0.5.1
 
 ### Fixed
