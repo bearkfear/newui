@@ -12,6 +12,7 @@ export function DatePickerControl(props: ArkDatePicker.ControlProps) {
     <ArkDatePicker.Control
       {...rest}
       data-range={date.range ? "" : undefined}
+      data-size={date.control.size()}
       data-disabled={date.control.disabled() ? "" : undefined}
       data-readonly={date.control.readOnly() ? "" : undefined}
       data-invalid={date.invalid() ? "" : undefined}
