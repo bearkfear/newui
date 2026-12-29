@@ -5,7 +5,7 @@ Rich supplementary previews using Ark UI Solid HoverCard. Ark owns hover/focus o
 ## API
 
 - `Root`: Ark props, including controlled `open` / `onOpenChange`, `defaultOpen`, `disabled`, `openDelay` (600ms), `closeDelay` (300ms), and outside-interaction callbacks. Defaults to lazy mounting and exit unmounting. Keep Root mounted while changing state.
-- Root `positioning` merges with `placement: "bottom-start"`, `gutter: 8`, `strategy: "fixed"`, and `overflowPadding: 16`. Ark handles collisions near viewport edges.
+- Root `positioning` merges with `placement: "bottom-start"`, `gutter: 8`, `strategy: "fixed"`, `overflowPadding: 16`, and `arrowPadding: 16`. Ark handles collisions near viewport edges.
 - `Trigger`: Ark trigger with link-like styling, native events/refs, and render-function `asChild`. Compose a native anchor with a meaningful destination for link previews. Classes are additive. Root `disabled` disables the preview, not link navigation.
 - `Content`: includes Portal, Positioner, Surface, an optional arrow, and a padded scrollable Body. `showArrow={false}` removes the arrow; optional `mount` selects the portal destination. Other props go to the Ark content element.
 - `Portal`, `Positioner`, `Surface`, `Body`, `Arrow`, `ArrowTip`: advanced composition parts. Surface has no automatic padding; use Body for the standard spacing and scrolling. Arrow includes ArrowTip by default. Do not wrap Content in another Portal, Positioner, or Body.

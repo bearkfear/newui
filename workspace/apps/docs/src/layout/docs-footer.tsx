@@ -2,6 +2,7 @@ import { Footer, Heading, Text } from "@egcs/newui";
 import type { DocsLocale } from "../i18n/docs-locales";
 import { getShellCopy } from "../i18n/onboarding-shell-copy";
 import { getLocalizedPath } from "../lib/localized-path";
+import { NEWUI_RELEASE_URL, NEWUI_VERSION_TAG } from "../lib/newui-version";
 
 export function DocsFooter(props: { locale: DocsLocale }) {
   const text = () => getShellCopy(props.locale);
@@ -40,7 +41,18 @@ export function DocsFooter(props: { locale: DocsLocale }) {
       </Footer.Content>
       <Footer.Meta>
         <span>{text().footer.openSource}</span>
-        <span>{text().footer.credit}</span>
+        <span class="inline-flex items-center gap-2">
+          <a
+            href={NEWUI_RELEASE_URL}
+            rel="noreferrer"
+            target="_blank"
+            class="font-mono text-inherit underline-offset-4 hover:underline"
+          >
+            {NEWUI_VERSION_TAG}
+          </a>
+          <span aria-hidden="true">·</span>
+          <span>{text().footer.credit}</span>
+        </span>
       </Footer.Meta>
     </Footer.Root>
   );

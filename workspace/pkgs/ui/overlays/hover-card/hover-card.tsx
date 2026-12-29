@@ -23,6 +23,7 @@ export function HoverCardRoot(props: HoverCardRootProps) {
           gutter: 8,
           strategy: "fixed" as const,
           overflowPadding: 16,
+          arrowPadding: 16,
         },
         local.positioning ?? {},
       )}

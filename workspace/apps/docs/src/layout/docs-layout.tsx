@@ -1,4 +1,4 @@
-import { Container, Navbar } from "@egcs/newui";
+import { Badge, Container, Navbar } from "@egcs/newui";
 import { createColorMode } from "@egcs/newui/theme";
 import { A, useLocation, useNavigate } from "@solidjs/router";
 import {
@@ -21,6 +21,7 @@ import {
   getLocaleFromPath,
   getLocalizedPath,
 } from "../lib/localized-path";
+import { NEWUI_RELEASE_URL, NEWUI_VERSION_TAG } from "../lib/newui-version";
 import { ThemeSettingsProvider } from "../lib/theme-settings";
 import { AppearanceControl } from "./appearance-control";
 import { DocsFooter } from "./docs-footer";
@@ -97,13 +98,7 @@ function LayoutContent(
                 : "transparent",
             }}
           >
-            <Navbar.Brand
-              href={getLanguageSwitchPath("/", props.locale())}
-              aria-label={text().brand.home}
-              class="text-2xl font-bold tracking-[-0.055em]"
-            >
-              newui<span class="text-primary">.</span>
-            </Navbar.Brand>
+            <DocsBrand locale={props.locale()} homeLabel={text().brand.home} />
             <Navbar.Actions class="col-span-2 row-start-2 justify-end pb-3 min-[30rem]:col-span-1 min-[30rem]:col-start-2 min-[30rem]:row-start-1 min-[30rem]:flex-nowrap min-[30rem]:pb-0 md:col-start-3">
               <AppearanceControl
                 mode={colorMode.mode()}
@@ -151,6 +146,32 @@ function LayoutContent(
         <DocsFooter locale={props.locale()} />
       </div>
     </ThemeSettingsProvider>
+  );
+}
+
+function DocsBrand(props: { locale: DocsLocale; homeLabel: string }) {
+  return (
+    <div class="flex items-center gap-2">
+      <Navbar.Brand
+        href={getLanguageSwitchPath("/", props.locale)}
+        aria-label={props.homeLabel}
+        class="text-2xl font-bold tracking-[-0.055em]"
+      >
+        newui<span class="text-primary">.</span>
+      </Navbar.Brand>
+      <a
+        href={NEWUI_RELEASE_URL}
+        rel="noreferrer"
+        target="_blank"
+        aria-label={`@egcs/newui ${NEWUI_VERSION_TAG}`}
+        title={`@egcs/newui ${NEWUI_VERSION_TAG}`}
+        class="inline-flex no-underline"
+      >
+        <Badge size="sm" variant="outline" tone="neutral" class="font-mono">
+          {NEWUI_VERSION_TAG}
+        </Badge>
+      </a>
+    </div>
   );
 }
 

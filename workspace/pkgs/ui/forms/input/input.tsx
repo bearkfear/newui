@@ -49,7 +49,7 @@ export function Input(props: InputProps) {
       ref={(element) => initializeTextControl(element, initialValue, local.ref)}
       size={local.htmlSize}
       disabled={control.disabled()}
-      readOnly={control.readOnly()}
+      readOnly={control.readOnly() || undefined}
       aria-describedby={control.describedBy(local["aria-describedby"])}
       aria-invalid={control.invalid() ? "true" : local["aria-invalid"]}
       aria-busy={control.loading() || local["aria-busy"]}

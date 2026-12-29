@@ -29,6 +29,7 @@ export function PopoverRoot(props: PopoverRootProps) {
           gutter: 8,
           strategy: "fixed" as const,
           overflowPadding: 16,
+          arrowPadding: 16,
         },
         local.positioning ?? {},
       )}

@@ -1,17 +1,31 @@
 import { componentSummaries } from "../../../../i18n/component-summaries";
 import type { ComponentDocumentation } from "../reference-types";
-import { Example as CurrencyInputExample } from "./currency-input";
-import currencyInputCode from "./currency-input.tsx?raw";
-import { Example as DateInputExample } from "./date-input";
-import dateInputCode from "./date-input.tsx?raw";
-import { Example as DatePickerExample } from "./date-picker";
-import datePickerCode from "./date-picker.tsx?raw";
-import { Example as DateRangePickerExample } from "./date-range-picker";
-import dateRangePickerCode from "./date-range-picker.tsx?raw";
-import { Example as LocaleProviderExample } from "./locale-provider";
-import localeProviderCode from "./locale-provider.tsx?raw";
-import { Example as NumberInputExample } from "./number-input";
-import numberInputCode from "./number-input.tsx?raw";
+import {
+  Example as CurrencyInputExample,
+  currencyInputExamples,
+  currencyInputUsageCode,
+} from "./currency-input";
+import { Example as DateInputExample, dateInputExamples, dateInputUsageCode } from "./date-input";
+import {
+  Example as DatePickerExample,
+  datePickerExamples,
+  datePickerUsageCode,
+} from "./date-picker";
+import {
+  Example as DateRangePickerExample,
+  dateRangePickerExamples,
+  dateRangePickerUsageCode,
+} from "./date-range-picker";
+import {
+  Example as LocaleProviderExample,
+  localeProviderExamples,
+  localeProviderUsageCode,
+} from "./locale-provider";
+import {
+  Example as NumberInputExample,
+  numberInputExamples,
+  numberInputUsageCode,
+} from "./number-input";
 
 export const docs = {
   CurrencyInput: {
@@ -26,11 +40,17 @@ export const docs = {
       ["locale", "string", "en-US"],
       ["entryMode", "decimal | minor-unit", "decimal"],
       ["currencyDisplay", "symbol | narrowSymbol | code | none", "symbol"],
+      ["value / defaultValue", "canonical decimal string", "—"],
+      ["onValueChange", "(details: CurrencyValueDetails) => void", "—"],
+      ["min / max", "canonical decimal string", "—"],
+      ["allowNegative", "boolean", "true"],
       ["submitValue", "formatted | raw", "formatted"],
-      ["defaultValue", "decimal string", "empty"],
+      ["size / tone / rounded", "text-control visual options", "md / neutral / false"],
+      ["disabled / readOnly", "boolean", "false"],
     ],
-    code: currencyInputCode,
+    code: currencyInputUsageCode,
     preview: CurrencyInputExample,
+    examples: currencyInputExamples,
   },
   NumberInput: {
     summary: componentSummaries.NumberInput,
@@ -42,47 +62,69 @@ export const docs = {
     rows: [
       ["locale", "string", "en-US"],
       ["useGrouping", "boolean", "true"],
-      ["min / max", "decimal string", "—"],
+      ["minimumFractionDigits", "number", "0"],
       ["maximumFractionDigits", "number", "max(6, minimumFractionDigits)"],
+      ["maximumIntegerDigits", "number", "30"],
       ["allowNegative", "boolean", "true"],
+      ["min / max", "canonical decimal string", "—"],
+      ["value / defaultValue", "canonical decimal string", "—"],
+      ["onValueChange", "(details: NumberValueDetails) => void", "—"],
+      ["textAlign", "left | center | right", "right"],
       ["submitValue", "formatted | raw", "formatted"],
+      ["size / tone / rounded", "text-control visual options", "md / neutral / false"],
+      ["disabled / readOnly", "boolean", "false"],
     ],
-    code: numberInputCode,
+    code: numberInputUsageCode,
     preview: NumberInputExample,
+    examples: numberInputExamples,
   },
   DateInput: {
     summary: componentSummaries.DateInput,
     usage: {
       "pt-BR":
-        "Use `parseDate` para construir um valor de calendário a partir de uma data ISO. O nome do campo identifica a data serializada no formulário.",
-      en: "Use `parseDate` to construct a calendar value from an ISO date. The field name identifies the serialized date in the form.",
+        "Use `parseDate` para construir um valor de calendário a partir de uma data ISO. O nome do campo identifica a data serializada em ISO no formulário.",
+      en: "Use `parseDate` to construct a calendar value from an ISO date. The field name identifies the ISO-serialized date in the form.",
     },
     rows: [
       ["locale", "string", "provider or en-US"],
-      ["value / defaultValue", "DateSelection", "—"],
+      ["value / defaultValue", "DateSelection (CalendarDate[])", "—"],
       ["onValueChange", "(details: DateValueChangeDetails) => void", "—"],
       ["min / max", "CalendarDate", "—"],
+      ["isDateUnavailable", "(date, locale) => boolean", "—"],
+      ["placeholderValue", "CalendarDate", "—"],
+      ["shouldForceLeadingZeros", "boolean", "false"],
+      ["size / tone / rounded", "text-control visual options", "md / neutral / false"],
+      ["valid / invalid / disabled / readOnly", "boolean", "false"],
       ["name", "string", "—"],
     ],
-    code: dateInputCode,
+    code: dateInputUsageCode,
     preview: DateInputExample,
+    examples: dateInputExamples,
   },
   DatePicker: {
     summary: componentSummaries.DatePicker,
     usage: {
       "pt-BR":
-        "Use Input, Trigger e ClearTrigger dentro do Control. Content inclui o calendário e o posicionamento do popover.",
-      en: "Compose Input, Trigger, and ClearTrigger inside Control. Content supplies the calendar and popup positioning.",
+        "Componha `Input`, `Trigger` e `ClearTrigger` dentro de `Control`. `Content` fornece o calendário e o posicionamento do popover.",
+      en: "Compose `Input`, `Trigger`, and `ClearTrigger` inside `Control`. `Content` supplies the calendar and popup positioning.",
     },
     rows: [
-      ["value / defaultValue", "DateSelection", "—"],
-      ["closeOnSelect", "boolean", "true"],
+      ["value / defaultValue", "DateSelection (CalendarDate[])", "—"],
+      ["onValueChange", "(details: DateValueChangeDetails) => void", "—"],
+      ["locale", "string", "provider or en-US"],
       ["min / max", "CalendarDate", "—"],
       ["isDateUnavailable", "(date, locale) => boolean", "—"],
-      ["locale", "string", "provider or en-US"],
+      ["numOfMonths", "1 | 2", "1"],
+      ["startOfWeek", "0..6 (Sunday..Saturday)", "locale default"],
+      ["closeOnSelect", "boolean", "true"],
+      ["open / onOpenChange", "boolean / ({ open }) => void", "—"],
+      ["size / tone / rounded", "text-control visual options", "md / neutral / false"],
+      ["valid / invalid / disabled / readOnly", "boolean", "false"],
+      ["name", "string", "—"],
     ],
-    code: datePickerCode,
+    code: datePickerUsageCode,
     preview: DatePickerExample,
+    examples: datePickerExamples,
   },
   DateRangePicker: {
     summary: componentSummaries.DateRangePicker,
@@ -92,28 +134,37 @@ export const docs = {
       en: "Use `index={0}` for the start input and `index={1}` for the end input. The form receives each endpoint separately, for example as `trip[start]` and `trip[end]`.",
     },
     rows: [
-      ["value / defaultValue", "DateSelection", "—"],
-      ["names", "readonly [string, string]", "derived from name"],
+      ["value / defaultValue", "DateSelection ((CalendarDate | null)[])", "—"],
+      ["onValueChange", "(details: DateValueChangeDetails) => void", "—"],
+      ["locale", "string", "provider or en-US"],
+      ["name", "string", "—"],
+      ["names", "{ start: string; end: string }", "derived from name"],
+      ["min / max", "CalendarDate", "—"],
+      ["isDateUnavailable", "(date, locale) => boolean", "—"],
       ["numOfMonths", "1 | 2", "1"],
+      ["startOfWeek", "0..6 (Sunday..Saturday)", "locale default"],
       ["closeOnSelect", "boolean", "true"],
       ["index (Input)", "0 | 1", "0"],
+      ["size / tone / rounded", "text-control visual options", "md / neutral / false"],
+      ["valid / invalid / disabled / readOnly", "boolean", "false"],
     ],
-    code: dateRangePickerCode,
+    code: dateRangePickerUsageCode,
     preview: DateRangePickerExample,
+    examples: dateRangePickerExamples,
   },
   LocaleProvider: {
     summary: componentSummaries.LocaleProvider,
     usage: {
       "pt-BR":
-        "O primeiro DateInput herda o locale do provedor. O segundo mostra a mesma data em francês ao definir seu próprio `locale`. A data civil continua a mesma.",
-      en: "The first DateInput inherits the provider locale. The second displays the same date in French by setting its own `locale`. The underlying calendar date stays the same.",
+        "O primeiro DateInput herda o locale do provedor. O segundo mostra a mesma data em francês ao definir seu próprio `locale`. A data civil continua a mesma e a direção de texto (`dir`) é derivada automaticamente do locale.",
+      en: "The first DateInput inherits the provider locale. The second displays the same date in French by setting its own `locale`. The underlying calendar date stays the same and text direction (`dir`) is derived automatically from the locale.",
     },
     rows: [
-      ["locale", "BCP 47 locale tag", "en-US"],
-      ["dir", "ltr | rtl", "ltr"],
+      ["locale", "BCP 47 locale tag", "required (en-US fallback without provider)"],
       ["children", "JSX.Element", "—"],
     ],
-    code: localeProviderCode,
+    code: localeProviderUsageCode,
     preview: LocaleProviderExample,
+    examples: localeProviderExamples,
   },
 } satisfies Record<string, ComponentDocumentation>;

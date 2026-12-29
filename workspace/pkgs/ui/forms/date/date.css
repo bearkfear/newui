@@ -21,13 +21,13 @@
   .nui-date-endpoint {
     flex: none;
     margin-inline-end: 0.5rem;
-    color: var(--nui-muted-foreground);
+    color: var(--nui-text-addon-color, var(--nui-muted-foreground));
     font-size: var(--nui-font-size-xs);
     font-weight: var(--nui-font-weight-medium);
   }
   .nui-date-segments [data-type="literal"] {
     padding-inline: 0.0625rem;
-    color: var(--nui-muted-foreground);
+    color: var(--nui-text-addon-color, var(--nui-muted-foreground));
   }
   .nui-date-segments [data-part="segment"] {
     border-radius: var(--nui-radius-sm);
@@ -37,7 +37,15 @@
     outline: none;
   }
   .nui-date-segments [data-placeholder-shown] {
-    color: var(--nui-muted-foreground);
+    color: var(--nui-text-addon-color, var(--nui-muted-foreground));
+  }
+  .nui-date-segments[data-valid]
+    :where(.nui-date-endpoint, [data-type="literal"], [data-placeholder-shown]) {
+    color: var(--nui-success-text);
+  }
+  .nui-date-segments[data-invalid]
+    :where(.nui-date-endpoint, [data-type="literal"], [data-placeholder-shown]) {
+    color: var(--nui-danger-text);
   }
   .nui-date-segments [data-part="segment"]:focus-visible {
     background: var(--nui-primary-soft);
@@ -52,7 +60,12 @@
   }
   .nui-date-segments[data-readonly] {
     background: var(--nui-surface);
+    color: var(--nui-foreground);
     cursor: default;
+  }
+  .nui-date-segments[data-readonly]
+    :where(.nui-date-endpoint, [data-type="literal"], [data-placeholder-shown]) {
+    color: var(--nui-muted-foreground);
   }
   .nui-date-segments[data-disabled] {
     background: var(--nui-disabled-background);
@@ -60,7 +73,8 @@
     color: var(--nui-disabled-foreground);
     cursor: not-allowed;
   }
-  .nui-date-segments[data-disabled] [data-placeholder-shown] {
+  .nui-date-segments[data-disabled]
+    :where(.nui-date-endpoint, [data-type="literal"], [data-placeholder-shown]) {
     color: var(--nui-disabled-foreground);
   }
   .nui-date-form-input,
