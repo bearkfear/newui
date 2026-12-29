@@ -18,8 +18,7 @@ import {
   radioGroupUsageCode,
 } from "./radio-group";
 import { Example as SelectExample, selectExamples, selectUsageCode } from "./select";
-import { Example as SwitchExample } from "./switch";
-import switchCode from "./switch.tsx?raw";
+import { Example as SwitchExample, switchExamples, switchUsageCode } from "./switch";
 
 export const docs = {
   Checkbox: {
@@ -167,17 +166,24 @@ export const docs = {
     summary: componentSummaries.Switch,
     usage: {
       "pt-BR":
-        "Mantenha o rótulo estável nos dois estados. Use defaultChecked para começar com a configuração ativa ou checked com onCheckedChange para controlar a escolha.",
-      en: "Keep the label stable in both states. Use defaultChecked to start with the setting on, or checked with onCheckedChange to control the choice.",
+        "Mantenha o rótulo estável nos dois estados e use `Switch.Label` (sem duplicar `Field.Label`) dentro de `Field.Root`. Use `defaultChecked` para iniciar ligado ou `checked` com `onCheckedChange` para controle explícito.",
+      en: "Keep the label stable across both states and use `Switch.Label` (without also rendering `Field.Label`) inside `Field.Root`. Use `defaultChecked` to start checked, or `checked` with `onCheckedChange` for controlled state.",
     },
     rows: [
       ["checked / defaultChecked", "boolean", "false"],
-      ["onCheckedChange", "(details) => void", "—"],
+      ["onCheckedChange", "(details: { checked: boolean }) => void", "—"],
       ["variant", "solid | outline", "solid"],
-      ["labelPosition", "start | end", "end"],
       ["rounded", "boolean", "true"],
+      ["labelPosition", "start | end", "end"],
+      ["size", "sm, md, lg", "md"],
+      ["tone", "neutral, primary, info, success, warning, danger", "neutral"],
+      ["passiveTone", "neutral, primary, info, success, warning, danger", "neutral"],
+      ["valid / invalid", "boolean", "false"],
+      ["disabled / readOnly / required", "boolean", "false"],
+      ["name / value / form", "string", "—"],
     ],
-    code: switchCode,
+    code: switchUsageCode,
     preview: SwitchExample,
+    examples: switchExamples,
   },
 } satisfies Record<string, ComponentDocumentation>;
